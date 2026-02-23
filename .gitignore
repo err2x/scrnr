@@ -1,0 +1,23 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcworkspace/
+*.xcworkspace/xcuserdata/
+.build/
+build/
+*.zip
+*.dmg
+*.o
+*.d
+*.xcuserstate
+.secrets/
+
+# Dev process files (not for public repo)
+CLAUDE.md
+AGENTS.md
+PLAN.md
+PRD.md
+perf-archive.md
+sec-findings.md
+scratchpad.md
+notes.md
