@@ -134,15 +134,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(rotateItem)
         }
 
-        // Refresh Rate submenu (only when multiple rates exist).
-        // Color Format submenu always shown so the user can see the active format.
-        // One pass over modes collects both sets.
+        // Refresh Rate and Color Format submenus always shown so the user can see
+        // the active values. One pass over modes collects both sets.
         var rates: [Double] = []
         var formats: [PixelFormat] = []
         if let current {
             (rates, formats) = distinctVariants(for: current, in: modes)
         }
-        let hasRefreshRate = rates.count > 1
+        let hasRefreshRate = !rates.isEmpty
         let hasColorFormat = !formats.isEmpty
 
         if let current, hasRefreshRate || hasColorFormat {
