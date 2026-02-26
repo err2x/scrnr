@@ -25,11 +25,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.action = #selector(showMenu)
         statusItem.button?.target = self
 
-        rebuildMenu()
-
         if let current = display.currentMode() {
             recents.addRecent(current.resolutionKey)
         }
+
+        rebuildMenu()
 
         NotificationCenter.default.addObserver(
             self,
