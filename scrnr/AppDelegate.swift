@@ -27,6 +27,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         rebuildMenu()
 
+        if let current = display.currentMode() {
+            recents.addRecent(current.resolutionKey)
+        }
+
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(displayChanged),
