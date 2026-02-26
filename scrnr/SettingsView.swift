@@ -21,7 +21,7 @@ struct SettingsView: View {
         var seenRes = Set<String>()
         let resModes = modes.filter { seenRes.insert($0.resolutionKey).inserted }
         var seenAR = Set<String>()
-        let ratioOrder = ["16:9", "16:10", "4:3", "5:4", "1.9:1"]
+        let ratioOrder = ["16:9", "16:10", "4:3", "3:2", "5:4", "5:3", "21:9", "1:1", "32:9", "1.9:1"]
         let ratios = resModes.map { $0.normalizedAspectRatio }.filter { seenAR.insert($0).inserted }.sorted {
             let li = ratioOrder.firstIndex(of: $0) ?? Int.max
             let ri = ratioOrder.firstIndex(of: $1) ?? Int.max

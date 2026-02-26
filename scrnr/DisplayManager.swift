@@ -95,12 +95,22 @@ struct DisplayMode: Identifiable, Hashable, Codable {
     ]
 
     var normalizedAspectRatio: String {
-        let r = aspectRatio
-        switch r {
-        case "8:5":     return "16:10"
-        case "256:135": return "1.9:1"
-        default:        return r
+        let decimal = Double(width) / Double(height)
+        let knownRatios: [(String, Double)] = [
+            ("16:9",  16.0 / 9),
+            ("16:10", 1.6),
+            ("4:3",   4.0 / 3),
+            ("3:2",   1.5),
+            ("5:4",   1.25),
+            ("5:3",   5.0 / 3),
+            ("21:9",  21.0 / 9),
+            ("1:1",   1.0),
+            ("32:9",  32.0 / 9),
+        ]
+        for (name, value) in knownRatios {
+            if abs(decimal - value) / value < 0.035 { return name }
         }
+        return String(format: "%.2g:1", decimal)
     }
 
     static let commonTagMap: [String: [String]] = [
@@ -142,13 +152,6 @@ struct DisplayMode: Identifiable, Hashable, Codable {
         var parts = ["\(width) × \(height)"]
         if isHiDPI { parts.append("(HiDPI)") }
         return parts.joined(separator: "  ")
-    }
-
-    var aspectRatio: String {
-        func gcd(_ a: Int, _ b: Int) -> Int { b == 0 ? a : gcd(b, a % b) }
-        let d = gcd(width, height)
-        guard d > 0 else { return "\(width):\(height)" }
-        return "\(width / d):\(height / d)"
     }
 
     var refreshRateLabel: String {
